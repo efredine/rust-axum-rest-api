@@ -1,4 +1,4 @@
-use axum::{extract::State, http::StatusCode, Json};
+use axum::{Json, extract::State, http::StatusCode};
 use sqlx::{Pool, Postgres};
 
 use crate::models::{CreateUser, User};

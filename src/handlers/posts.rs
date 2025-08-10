@@ -1,11 +1,13 @@
-use axum::{extract::{Path, State}, http::StatusCode, Json};
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
 use sqlx::{Pool, Postgres};
 
 use crate::models::{CreatePost, Post, UpdatePost};
 
-pub async fn get_posts(
-    State(pool): State<Pool<Postgres>>
-) -> Result<Json<Vec<Post>>, StatusCode> {
+pub async fn get_posts(State(pool): State<Pool<Postgres>>) -> Result<Json<Vec<Post>>, StatusCode> {
     let posts = sqlx::query_as!(Post, "SELECT id, user_id, title, body FROM posts")
         .fetch_all(&pool)
         .await
@@ -23,9 +25,9 @@ pub async fn get_post(
         "SELECT id, user_id, title, body FROM posts WHERE id = $1",
         id
     )
-        .fetch_one(&pool)
-        .await
-        .map_err(|_| StatusCode::NOT_FOUND)?;
+    .fetch_one(&pool)
+    .await
+    .map_err(|_| StatusCode::NOT_FOUND)?;
 
     Ok(Json(post))
 }
